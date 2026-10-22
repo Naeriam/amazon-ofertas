@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Vigilante de Ofertas Amazon</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="../icons/icon32.png" alt="" width="20" height="20" />
+        <span>Vigilante de Ofertas</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="check-now" class="icon-btn" title="Comprobar precios ahora">⟳</button>
+        <button id="toggle-settings" class="icon-btn" title="Ajustes">⚙</button>
+      </div>
+    </header>
+
+    <section id="settings" class="settings" hidden>
+      <label>
+        Comprobar precios cada
+        <select id="interval">
+          <option value="30">30 minutos</option>
+          <option value="60">1 hora</option>
+          <option value="180">3 horas</option>
+          <option value="360">6 horas</option>
+          <option value="720">12 horas</option>
+          <option value="1440">24 horas</option>
+        </select>
+      </label>
+      <label>
+        Avisar si baja al menos
+        <span class="inline"><input id="min-drop" type="number" min="0" max="90" step="1" /> %</span>
+      </label>
+      <label class="check">
+        <input id="notify-deal" type="checkbox" />
+        Avisar también de ofertas de Amazon (flash, del día…)
+      </label>
+      <label>
+        …o si Amazon marca un descuento de
+        <span class="inline"><input id="deal-min" type="number" min="1" max="90" step="1" /> %</span>
+      </label>
+    </section>
+
+    <section id="current-page" class="current-page" hidden></section>
+
+    <nav class="tabs">
+      <button class="tab active" data-filter="all">Todos <span id="count-all"></span></button>
+      <button class="tab" data-filter="sale">En oferta <span id="count-sale"></span></button>
+    </nav>
+
+    <ul id="list" class="list"></ul>
+
+    <p id="empty" class="empty" hidden>
+      Aún no vigilas ningún producto.<br />
+      Abre un producto en Amazon y pulsa <strong>☆ Vigilar precio</strong>.
+    </p>
+
+    <footer id="status" class="status"></footer>
+
+    <template id="item-template">
+      <li class="item">
+        <img class="thumb" alt="" />
+        <div class="info">
+          <a class="title" target="_blank" rel="noopener"></a>
+          <div class="prices">
+            <span class="current"></span>
+            <span class="saved"></span>
+          </div>
+          <div class="sale-reasons"></div>
+          <div class="meta">
+            <label class="target">
+              Avísame a
+              <input type="number" min="0" step="0.01" placeholder="—" />
+            </label>
+            <span class="lowest"></span>
+          </div>
+          <div class="error"></div>
+        </div>
+        <button class="remove icon-btn" title="Dejar de vigilar">✕</button>
+      </li>
+    </template>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
