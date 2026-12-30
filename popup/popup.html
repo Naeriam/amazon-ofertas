@@ -1,44 +1,44 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Vigilante de Ofertas Amazon</title>
+    <title data-i18n="extName"></title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <header class="topbar">
       <div class="brand">
         <img src="../icons/icon32.png" alt="" width="20" height="20" />
-        <span>Vigilante de Ofertas</span>
+        <span data-i18n="brandName"></span>
       </div>
       <div class="topbar-actions">
-        <button id="check-now" class="icon-btn" title="Comprobar precios ahora">⟳</button>
-        <button id="toggle-settings" class="icon-btn" title="Ajustes">⚙</button>
+        <button id="check-now" class="icon-btn" data-i18n-title="checkNowTitle">⟳</button>
+        <button id="toggle-settings" class="icon-btn" data-i18n-title="settingsTitle">⚙</button>
       </div>
     </header>
 
     <section id="settings" class="settings" hidden>
       <label>
-        Comprobar precios cada
+        <span data-i18n="settingsInterval"></span>
         <select id="interval">
-          <option value="30">30 minutos</option>
-          <option value="60">1 hora</option>
-          <option value="180">3 horas</option>
-          <option value="360">6 horas</option>
-          <option value="720">12 horas</option>
-          <option value="1440">24 horas</option>
+          <option value="30" data-i18n="every30min"></option>
+          <option value="60" data-i18n="every1h"></option>
+          <option value="180" data-i18n="every3h"></option>
+          <option value="360" data-i18n="every6h"></option>
+          <option value="720" data-i18n="every12h"></option>
+          <option value="1440" data-i18n="every24h"></option>
         </select>
       </label>
       <label>
-        Avisar si baja al menos
+        <span data-i18n="settingsMinDrop"></span>
         <span class="inline"><input id="min-drop" type="number" min="0" max="90" step="1" /> %</span>
       </label>
       <label class="check">
         <input id="notify-deal" type="checkbox" />
-        Avisar también de ofertas de Amazon (flash, del día…)
+        <span data-i18n="settingsNotifyDeal"></span>
       </label>
       <label>
-        …o si Amazon marca un descuento de
+        <span data-i18n="settingsDealMin"></span>
         <span class="inline"><input id="deal-min" type="number" min="1" max="90" step="1" /> %</span>
       </label>
     </section>
@@ -46,15 +46,15 @@
     <section id="current-page" class="current-page" hidden></section>
 
     <nav class="tabs">
-      <button class="tab active" data-filter="all">Todos <span id="count-all"></span></button>
-      <button class="tab" data-filter="sale">En oferta <span id="count-sale"></span></button>
+      <button class="tab active" data-filter="all"><span data-i18n="tabAll"></span> <span id="count-all"></span></button>
+      <button class="tab" data-filter="sale"><span data-i18n="tabOnSale"></span> <span id="count-sale"></span></button>
     </nav>
 
     <ul id="list" class="list"></ul>
 
     <p id="empty" class="empty" hidden>
-      Aún no vigilas ningún producto.<br />
-      Abre un producto en Amazon y pulsa <strong>☆ Vigilar precio</strong>.
+      <span data-i18n="emptyTitle"></span><br />
+      <span data-i18n="emptyHint"></span> <strong data-i18n="watchButton"></strong>.
     </p>
 
     <footer id="status" class="status"></footer>
@@ -71,17 +71,19 @@
           <div class="sale-reasons"></div>
           <div class="meta">
             <label class="target">
-              Avísame a
+              <span data-i18n="targetLabel"></span>
               <input type="number" min="0" step="0.01" placeholder="—" />
             </label>
             <span class="lowest"></span>
           </div>
           <div class="error"></div>
         </div>
-        <button class="remove icon-btn" title="Dejar de vigilar">✕</button>
+        <button class="remove icon-btn" data-i18n-title="removeTitle">✕</button>
       </li>
     </template>
 
+    <script src="../lib/i18n.js"></script>
+    <script src="../lib/texts.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

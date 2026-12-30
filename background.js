@@ -1,5 +1,12 @@
 // Background service worker: stores watched products, periodically
 // re-downloads each product page, and notifies when one goes on sale.
+//
+// Sale reasons and errors are stored as codes ({ code, ... }) and turned into
+// text when shown (lib/texts.js), so they follow the browser's language.
+
+importScripts("lib/i18n.js", "lib/texts.js");
+
+const { t } = I18n;
 
 const ALARM_NAME = "check-prices";
 const HISTORY_LIMIT = 60;
@@ -55,17 +62,16 @@ function saleReasons(p, settings) {
   if (price != null) {
     if (p.savedPrice != null && price < p.savedPrice &&
         price <= p.savedPrice * (1 - settings.minDropPercent / 100)) {
-      const pct = Math.round((1 - price / p.savedPrice) * 100);
-      reasons.push(`Ha bajado un ${pct}% desde que lo guardaste`);
+      reasons.push({ code: "dropped", pct: Math.round((1 - price / p.savedPrice) * 100) });
     }
     if (p.targetPrice != null && price <= p.targetPrice) {
-      reasons.push("Ha alcanzado tu precio objetivo");
+      reasons.push({ code: "target" });
     }
   }
   if (settings.notifyOnDeal) {
-    if (p.dealLabel) reasons.push(p.dealLabel);
+    if (p.dealLabel) reasons.push({ code: "deal", label: p.dealLabel });
     else if (p.savingsPercent != null && p.savingsPercent >= settings.dealMinDiscount) {
-      reasons.push(`Amazon indica un descuento del ${p.savingsPercent}%`);
+      reasons.push({ code: "discount", pct: p.savingsPercent });
     }
   }
   return reasons;
@@ -121,20 +127,32 @@ async function ensureOffscreen() {
     creatingOffscreen = chrome.offscreen.createDocument({
       url: "offscreen/offscreen.html",
       reasons: ["DOM_PARSER"],
-      justification: "Analizar las páginas de producto de Amazon para leer el precio."
+      justification: "Parse the downloaded Amazon product pages to read the price."
     }).finally(() => { creatingOffscreen = null; });
   }
   await creatingOffscreen;
 }
 
+// An error that is stored as { code, detail } and translated when shown.
+function codedError(code, detail) {
+  const e = new Error(code);
+  e.code = code;
+  e.detail = detail == null ? null : String(detail);
+  return e;
+}
+
+function errorInfo(e) {
+  return e && e.code ? { code: e.code, detail: e.detail } : { code: "unknown", detail: (e && e.message) || String(e) };
+}
+
 async function fetchProductData(url) {
   const res = await fetch(url, { credentials: "include", cache: "no-store" });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!res.ok) throw codedError("http", res.status);
   const html = await res.text();
   await ensureOffscreen();
   const reply = await chrome.runtime.sendMessage({ target: "offscreen", type: "parse", html, url });
-  if (!reply || !reply.ok) throw new Error(reply ? reply.error : "Sin respuesta del analizador");
-  if (reply.data.blocked) throw new Error("Amazon ha pedido un captcha; se reintentará más tarde");
+  if (!reply || !reply.ok) throw codedError("noParser", reply ? reply.error : null);
+  if (reply.data.blocked) throw codedError("captcha");
   return reply.data;
 }
 
@@ -158,7 +176,7 @@ async function checkAll(onlyId) {
       try {
         data = await fetchProductData(stored.url);
       } catch (e) {
-        error = e.message || String(e);
+        error = errorInfo(e);
       }
 
       const toNotify = await withProducts((products) => {
@@ -184,7 +202,7 @@ async function checkAll(onlyId) {
 function formatPrice(value, currency) {
   if (value == null) return "—";
   try {
-    return new Intl.NumberFormat("es-ES", { style: "currency", currency: currency || "EUR" }).format(value);
+    return new Intl.NumberFormat(I18n.LANG, { style: "currency", currency: currency || "EUR" }).format(value);
   } catch (e) {
     return value.toFixed(2);
   }
@@ -204,9 +222,9 @@ async function notify(p) {
   const options = {
     type: "basic",
     iconUrl: p.image || "icons/icon128.png",
-    title: `¡En oferta! ${priceLine}`,
+    title: t("notifOnSale", priceLine),
     message: (p.title || p.asin).slice(0, 120),
-    contextMessage: (p.saleReasons || []).join(" · "),
+    contextMessage: Texts.reasons(p.saleReasons),
     priority: 2
   };
   // Product images can fail to load; fall back to the extension icon.
@@ -248,7 +266,7 @@ chrome.runtime.onStartup.addListener(() => { scheduleAlarm(); updateBadge(); });
 // ---------- messages from popup / content script ----------
 
 async function saveProduct(data, pageUrl) {
-  if (!data || !data.asin || !data.domain) throw new Error("No se ha detectado un producto de Amazon");
+  if (!data || !data.asin || !data.domain) throw new Error(t("errorNotAProduct"));
   const settings = await getSettings();
   const id = productId(data.domain, data.asin);
   return withProducts((products) => {

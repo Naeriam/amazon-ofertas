@@ -1,4 +1,7 @@
 const $ = (sel) => document.querySelector(sel);
+const { t, timeAgo } = I18n;
+
+I18n.apply();
 
 let state = { products: {}, settings: {}, lastRun: null };
 let filter = "all";
@@ -16,20 +19,10 @@ function send(type, payload = {}) {
 function formatPrice(value, currency) {
   if (value == null) return "—";
   try {
-    return new Intl.NumberFormat("es-ES", { style: "currency", currency: currency || "EUR" }).format(value);
+    return new Intl.NumberFormat(I18n.LANG, { style: "currency", currency: currency || "EUR" }).format(value);
   } catch (e) {
     return value.toFixed(2);
   }
-}
-
-function timeAgo(ts) {
-  if (!ts) return "nunca";
-  const min = Math.round((Date.now() - ts) / 60000);
-  if (min < 1) return "ahora mismo";
-  if (min < 60) return `hace ${min} min`;
-  const h = Math.round(min / 60);
-  if (h < 24) return `hace ${h} h`;
-  return `hace ${Math.round(h / 24)} d`;
 }
 
 // ---------- rendering ----------
@@ -50,7 +43,7 @@ function render() {
   $("#count-all").textContent = all.length ? `(${all.length})` : "";
   $("#count-sale").textContent = onSale.length ? `(${onSale.length})` : "";
   $("#empty").hidden = all.length > 0;
-  $("#status").textContent = all.length ? `Última comprobación: ${timeAgo(state.lastRun)}` : "";
+  $("#status").textContent = all.length ? t("lastCheck", timeAgo(state.lastRun)) : "";
 
   const list = $("#list");
   list.replaceChildren(...shown.map(renderItem));
@@ -70,18 +63,18 @@ function renderItem(p) {
   title.title = `${p.title || ""}\n${p.domain}`;
 
   node.querySelector(".current").textContent =
-    p.currentPrice != null ? formatPrice(p.currentPrice, p.currency) : (p.available === false ? "Sin stock" : "—");
+    p.currentPrice != null ? formatPrice(p.currentPrice, p.currency) : (p.available === false ? t("outOfStock") : "—");
 
   const saved = node.querySelector(".saved");
   if (p.savedPrice != null && p.savedPrice !== p.currentPrice) {
-    saved.textContent = `al guardar: ${formatPrice(p.savedPrice, p.currency)}`;
+    saved.textContent = t("savedAt", formatPrice(p.savedPrice, p.currency));
     saved.classList.toggle("struck", p.currentPrice != null && p.currentPrice < p.savedPrice);
   }
 
-  node.querySelector(".sale-reasons").textContent = p.onSale ? "🔥 " + (p.saleReasons || []).join(" · ") : "";
+  node.querySelector(".sale-reasons").textContent = p.onSale ? "🔥 " + Texts.reasons(p.saleReasons) : "";
 
   node.querySelector(".lowest").textContent =
-    p.lowestPrice != null ? `Mínimo: ${formatPrice(p.lowestPrice, p.currency)}` : "";
+    p.lowestPrice != null ? t("lowestPrice", formatPrice(p.lowestPrice, p.currency)) : "";
 
   const target = node.querySelector(".target input");
   if (p.targetPrice != null) target.value = p.targetPrice;
@@ -92,7 +85,7 @@ function renderItem(p) {
   target.addEventListener("keydown", (e) => { if (e.key === "Enter") target.blur(); });
   target.addEventListener("blur", () => { if (pendingRender) setTimeout(render, 0); });
 
-  node.querySelector(".error").textContent = p.lastError ? `⚠ ${p.lastError}` : "";
+  node.querySelector(".error").textContent = p.lastError ? `⚠ ${Texts.error(p.lastError)}` : "";
 
   node.querySelector(".remove").addEventListener("click", async () => {
     await send("removeProduct", { id: p.id });
@@ -143,23 +136,23 @@ async function renderCurrentPage() {
   msg.className = "msg";
 
   if (state.products[id]) {
-    msg.textContent = "✓ Ya estás vigilando este producto.";
+    msg.textContent = t("alreadyWatching");
     box.append(msg);
     return;
   }
 
   msg.textContent = data.price != null
-    ? `Producto actual: ${formatPrice(data.price, data.currency)}`
-    : "Producto actual (precio no detectado)";
+    ? t("currentProductPrice", formatPrice(data.price, data.currency))
+    : t("currentProductNoPrice");
   const btn = document.createElement("button");
   btn.className = "primary-btn";
-  btn.textContent = "☆ Vigilar precio";
+  btn.textContent = t("watchButton");
   btn.addEventListener("click", async () => {
     btn.disabled = true;
     const r = await send("saveProduct", { data, url });
     if (!r.ok) {
       btn.disabled = false;
-      msg.textContent = r.error || "No se pudo guardar.";
+      msg.textContent = r.error || t("saveFailed");
       return;
     }
     await refreshState();
@@ -188,7 +181,7 @@ $("#check-now").addEventListener("click", async () => {
   const btn = $("#check-now");
   if (btn.classList.contains("spinning")) return;
   btn.classList.add("spinning");
-  $("#status").textContent = "Comprobando precios…";
+  $("#status").textContent = t("checkingPrices");
   await send("checkNow");
   btn.classList.remove("spinning");
   await refreshState();
@@ -196,7 +189,7 @@ $("#check-now").addEventListener("click", async () => {
 
 document.querySelectorAll(".tab").forEach((tab) => {
   tab.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === tab));
+    document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === tab));
     filter = tab.dataset.filter;
     render();
   });

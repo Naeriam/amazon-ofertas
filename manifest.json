@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Vigilante de Ofertas Amazon",
+  "name": "__MSG_extName__",
   "version": "1.0.0",
-  "description": "Guarda productos de Amazon y recibe un aviso cuando bajan de precio o entran en oferta.",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -10,7 +11,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Vigilante de Ofertas Amazon",
+    "default_title": "__MSG_extName__",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -44,7 +45,7 @@
         "https://www.amazon.com.mx/*",
         "https://www.amazon.ca/*"
       ],
-      "js": ["lib/parser.js", "content/content.js"],
+      "js": ["lib/i18n.js", "lib/parser.js", "content/content.js"],
       "css": ["content/content.css"],
       "run_at": "document_idle"
     }

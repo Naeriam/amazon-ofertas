@@ -1,0 +1,180 @@
+{
+  "extName": {
+    "message": "Vigilante de Ofertas para Amazon",
+    "description": "Extension name (max 75 characters). Not an official Amazon product."
+  },
+  "extDescription": {
+    "message": "Guarda productos de Amazon y recibe un aviso cuando bajan de precio o entran en oferta. No afiliada a Amazon.",
+    "description": "Store description (max 132 characters)."
+  },
+  "brandName": {
+    "message": "Vigilante de Ofertas",
+    "description": "Short name in the popup header."
+  },
+  "timeNever": {
+    "message": "nunca",
+    "description": "Last check: never."
+  },
+  "timeJustNow": {
+    "message": "ahora mismo"
+  },
+  "checkNowTitle": {
+    "message": "Comprobar precios ahora"
+  },
+  "settingsTitle": {
+    "message": "Ajustes"
+  },
+  "settingsInterval": {
+    "message": "Comprobar precios cada"
+  },
+  "every30min": {
+    "message": "30 minutos"
+  },
+  "every1h": {
+    "message": "1 hora"
+  },
+  "every3h": {
+    "message": "3 horas"
+  },
+  "every6h": {
+    "message": "6 horas"
+  },
+  "every12h": {
+    "message": "12 horas"
+  },
+  "every24h": {
+    "message": "24 horas"
+  },
+  "settingsMinDrop": {
+    "message": "Avisar si baja al menos"
+  },
+  "settingsNotifyDeal": {
+    "message": "Avisar también de ofertas de Amazon (flash, del día…)"
+  },
+  "settingsDealMin": {
+    "message": "…o si Amazon marca un descuento de"
+  },
+  "tabAll": {
+    "message": "Todos"
+  },
+  "tabOnSale": {
+    "message": "En oferta"
+  },
+  "emptyTitle": {
+    "message": "Aún no vigilas ningún producto."
+  },
+  "emptyHint": {
+    "message": "Abre un producto en Amazon y pulsa"
+  },
+  "watchButton": {
+    "message": "☆ Vigilar precio"
+  },
+  "watchingButton": {
+    "message": "★ Vigilando precio"
+  },
+  "watchTitle": {
+    "message": "Guardar este producto y avisarme cuando esté en oferta"
+  },
+  "watchingTitle": {
+    "message": "Este producto está en tu lista. Ábrelo desde el icono de la extensión para gestionarlo."
+  },
+  "targetLabel": {
+    "message": "Avísame a"
+  },
+  "removeTitle": {
+    "message": "Dejar de vigilar"
+  },
+  "outOfStock": {
+    "message": "Sin stock"
+  },
+  "savedAt": {
+    "message": "al guardar: $PRICE$",
+    "placeholders": {
+      "price": {
+        "content": "$1"
+      }
+    }
+  },
+  "lowestPrice": {
+    "message": "Mínimo: $PRICE$",
+    "placeholders": {
+      "price": {
+        "content": "$1"
+      }
+    }
+  },
+  "lastCheck": {
+    "message": "Última comprobación: $WHEN$",
+    "description": "WHEN is a relative time such as '5 min ago'.",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "checkingPrices": {
+    "message": "Comprobando precios…"
+  },
+  "alreadyWatching": {
+    "message": "✓ Ya estás vigilando este producto."
+  },
+  "currentProductPrice": {
+    "message": "Producto actual: $PRICE$",
+    "placeholders": {
+      "price": {
+        "content": "$1"
+      }
+    }
+  },
+  "currentProductNoPrice": {
+    "message": "Producto actual (precio no detectado)"
+  },
+  "saveFailed": {
+    "message": "No se pudo guardar."
+  },
+  "reasonDropped": {
+    "message": "Ha bajado un $PCT$% desde que lo guardaste",
+    "placeholders": {
+      "pct": {
+        "content": "$1"
+      }
+    }
+  },
+  "reasonTarget": {
+    "message": "Ha alcanzado tu precio objetivo"
+  },
+  "reasonDiscount": {
+    "message": "Amazon indica un descuento del $PCT$%",
+    "placeholders": {
+      "pct": {
+        "content": "$1"
+      }
+    }
+  },
+  "notifOnSale": {
+    "message": "¡En oferta! $PRICES$",
+    "description": "Notification title. PRICES is '€20.00 → €15.00' or a single price.",
+    "placeholders": {
+      "prices": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorCaptcha": {
+    "message": "Amazon ha pedido un captcha; se reintentará más tarde"
+  },
+  "errorHttp": {
+    "message": "Amazon ha respondido con un error (HTTP $STATUS$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorNoParser": {
+    "message": "No se ha podido leer la página"
+  },
+  "errorNotAProduct": {
+    "message": "No se ha detectado un producto de Amazon"
+  }
+}

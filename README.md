@@ -1,4 +1,4 @@
-# Vigilante de Ofertas Amazon
+# Vigilante de Ofertas para Amazon
 
 Extensión de Chrome (Manifest V3) para guardar productos de Amazon y recibir una notificación cuando alguno entra en oferta.
 
@@ -16,6 +16,8 @@ Extensión de Chrome (Manifest V3) para guardar productos de Amazon y recibir un
 
 Funciona con amazon.es, .com, .co.uk, .de, .fr, .it, .com.mx y .ca.
 
+**Idiomas:** inglés y español. Usa el idioma de Chrome; con cualquier otro, inglés. En la tienda se llama «Deal Watcher for Amazon» / «Vigilante de Ofertas para Amazon». Para probar el otro idioma sin cambiar el tuyo: `chrome.exe --lang=en-US --user-data-dir=<carpeta temporal>`.
+
 ## Instalación (modo desarrollador)
 
 1. Abre `chrome://extensions`.
@@ -32,6 +34,9 @@ Tras cambiar el código, pulsa el botón de recargar de la extensión en `chrome
 | `manifest.json` | Configuración y permisos de la extensión |
 | `background.js` | Guarda los productos, comprueba precios con una alarma periódica y lanza las notificaciones |
 | `lib/parser.js` | Lee título, precio, imagen y ofertas de una página de producto de Amazon |
+| `lib/i18n.js` | Traducciones: textos de `_locales/` y fechas, precios y números en el idioma de Chrome. Copia de `Monetización/shared/i18n/i18n.js` |
+| `lib/texts.js` | Textos de lo que se guarda como código (motivos de oferta y errores) |
+| `_locales/` | Textos en inglés (`en`, el predeterminado) y español (`es`) |
 | `offscreen/` | Documento oculto que analiza el HTML descargado (el service worker no tiene `DOMParser`) |
 | `content/` | Botón flotante en las páginas de Amazon |
 | `popup/` | Ventana de la extensión: lista de productos, precio objetivo y ajustes |

@@ -1,0 +1,180 @@
+{
+  "extName": {
+    "message": "Deal Watcher for Amazon",
+    "description": "Extension name (max 75 characters). Not an official Amazon product."
+  },
+  "extDescription": {
+    "message": "Save Amazon products and get an alert when their price drops or they go on sale. Not affiliated with Amazon.",
+    "description": "Store description (max 132 characters)."
+  },
+  "brandName": {
+    "message": "Deal Watcher",
+    "description": "Short name in the popup header."
+  },
+  "timeNever": {
+    "message": "never",
+    "description": "Last check: never."
+  },
+  "timeJustNow": {
+    "message": "just now"
+  },
+  "checkNowTitle": {
+    "message": "Check prices now"
+  },
+  "settingsTitle": {
+    "message": "Settings"
+  },
+  "settingsInterval": {
+    "message": "Check prices every"
+  },
+  "every30min": {
+    "message": "30 minutes"
+  },
+  "every1h": {
+    "message": "1 hour"
+  },
+  "every3h": {
+    "message": "3 hours"
+  },
+  "every6h": {
+    "message": "6 hours"
+  },
+  "every12h": {
+    "message": "12 hours"
+  },
+  "every24h": {
+    "message": "24 hours"
+  },
+  "settingsMinDrop": {
+    "message": "Alert if it drops at least"
+  },
+  "settingsNotifyDeal": {
+    "message": "Also alert on Amazon deals (Lightning Deals, Deal of the Day…)"
+  },
+  "settingsDealMin": {
+    "message": "…or if Amazon shows a discount of"
+  },
+  "tabAll": {
+    "message": "All"
+  },
+  "tabOnSale": {
+    "message": "On sale"
+  },
+  "emptyTitle": {
+    "message": "You're not watching any products yet."
+  },
+  "emptyHint": {
+    "message": "Open a product on Amazon and press"
+  },
+  "watchButton": {
+    "message": "☆ Watch price"
+  },
+  "watchingButton": {
+    "message": "★ Watching price"
+  },
+  "watchTitle": {
+    "message": "Save this product and alert me when it's on sale"
+  },
+  "watchingTitle": {
+    "message": "This product is on your list. Manage it from the extension icon."
+  },
+  "targetLabel": {
+    "message": "Alert me at"
+  },
+  "removeTitle": {
+    "message": "Stop watching"
+  },
+  "outOfStock": {
+    "message": "Out of stock"
+  },
+  "savedAt": {
+    "message": "when saved: $PRICE$",
+    "placeholders": {
+      "price": {
+        "content": "$1"
+      }
+    }
+  },
+  "lowestPrice": {
+    "message": "Lowest: $PRICE$",
+    "placeholders": {
+      "price": {
+        "content": "$1"
+      }
+    }
+  },
+  "lastCheck": {
+    "message": "Last check: $WHEN$",
+    "description": "WHEN is a relative time such as '5 min ago'.",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "checkingPrices": {
+    "message": "Checking prices…"
+  },
+  "alreadyWatching": {
+    "message": "✓ You're already watching this product."
+  },
+  "currentProductPrice": {
+    "message": "This product: $PRICE$",
+    "placeholders": {
+      "price": {
+        "content": "$1"
+      }
+    }
+  },
+  "currentProductNoPrice": {
+    "message": "This product (price not detected)"
+  },
+  "saveFailed": {
+    "message": "Couldn't save it."
+  },
+  "reasonDropped": {
+    "message": "Down $PCT$% since you saved it",
+    "placeholders": {
+      "pct": {
+        "content": "$1"
+      }
+    }
+  },
+  "reasonTarget": {
+    "message": "Reached your target price"
+  },
+  "reasonDiscount": {
+    "message": "Amazon shows a $PCT$% discount",
+    "placeholders": {
+      "pct": {
+        "content": "$1"
+      }
+    }
+  },
+  "notifOnSale": {
+    "message": "On sale! $PRICES$",
+    "description": "Notification title. PRICES is '€20.00 → €15.00' or a single price.",
+    "placeholders": {
+      "prices": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorCaptcha": {
+    "message": "Amazon asked for a captcha; will retry later"
+  },
+  "errorHttp": {
+    "message": "Amazon answered with an error (HTTP $STATUS$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorNoParser": {
+    "message": "The page couldn't be read"
+  },
+  "errorNotAProduct": {
+    "message": "No Amazon product detected"
+  }
+}

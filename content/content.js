@@ -1,7 +1,8 @@
 // Runs on Amazon pages. On product pages it shows a floating
-// "Vigilar precio" button and reports the current price to the background.
+// "Watch price" button and reports the current price to the background.
 
 (function () {
+  const { t } = I18n;
   const BUTTON_ID = "avo-watch-button";
 
   function send(type, payload) {
@@ -29,10 +30,8 @@
       document.body.appendChild(btn);
     }
     btn.classList.toggle("avo-saved", saved);
-    btn.textContent = saved ? "★ Vigilando precio" : "☆ Vigilar precio";
-    btn.title = saved
-      ? "Este producto está en tu lista. Ábrelo desde el icono de la extensión para gestionarlo."
-      : "Guardar este producto y avisarme cuando esté en oferta";
+    btn.textContent = saved ? t("watchingButton") : t("watchButton");
+    btn.title = saved ? t("watchingTitle") : t("watchTitle");
   }
 
   async function onClick() {
@@ -44,7 +43,7 @@
     const res = await send("saveProduct", { data, url: location.href });
     btn.disabled = false;
     if (res.ok) renderButton(true);
-    else btn.textContent = "No se pudo guardar";
+    else btn.textContent = t("saveFailed");
   }
 
   let lastUrl = null;
